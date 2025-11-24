@@ -15,4 +15,7 @@ public interface EmployeeRepo extends JpaRepository<Employee, Long> {
 
     @Query("SELECT new com.test.query.dto.TopPaidEmployeeResponseDTO(e.employeeName, e.employeeSalary, e.department.departmentName) FROM Employee e ORDER BY e.employeeSalary DESC")
     List<TopPaidEmployeeResponseDTO> findTop3HighPaidEmployee(Pageable pageable);
+
+    @Query("SELECT e FROM Employee e WHERE SIZE(e.projects) > 2")
+    List<Employee> findEmployeeWithMoreThanTwoProjects();
 }

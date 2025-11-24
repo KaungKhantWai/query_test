@@ -39,6 +39,11 @@ public class EmployeeController {
         return ResponseEntity.ok(employeeService.getTo3HighPaidEmployee());
     }
 
+    @GetMapping("/more-than-2-projects")
+    public ResponseEntity<List<EmployeeProjectResponseDTO>> getEmployeeMoreThanTwoProjects() {
+        return ResponseEntity.ok(employeeService.getEmployeeMoreThanTwoProjects());
+    }
+
     @PostMapping("/create")
     public ResponseEntity<EmployeeResponseDTO> createEmployee(@RequestBody EmployeeRequestDTO request) {
         EmployeeResponseDTO employee = employeeService.createEmployee(request);
@@ -60,9 +65,16 @@ public class EmployeeController {
         return ResponseEntity.ok(employee);
     }
 
-    @PutMapping("/update/with-department/{id}")
+    @PutMapping("/update/{id}/with-department")
     public ResponseEntity<EmployeeDepartmentResponseDTO> updateEmployeeDepartment(@PathVariable Long id, @RequestBody EmployeeDepartmentRequestDTO request) {
         EmployeeDepartmentResponseDTO employee = employeeService.updateEmployeeDepartment(id, request);
+
+        return ResponseEntity.ok(employee);
+    }
+
+    @PutMapping("/update/{id}/with-project")
+    public ResponseEntity<EmployeeProjectResponseDTO> updateEmployeeProject(@PathVariable Long id, @RequestBody EmployeeProjectRequestDTO request) {
+        EmployeeProjectResponseDTO employee = employeeService.updateEmployeeProject(id, request);
 
         return ResponseEntity.ok(employee);
     }
